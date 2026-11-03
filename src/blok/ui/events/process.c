@@ -57,6 +57,14 @@ void BlokProcessEventOnPaint(HWND hWindow)
         }
     }
 
+    for (long obstructIdx = 0; obstructIdx < pState->obstructs.size; obstructIdx++)
+    {
+        RECT obstructiveRc =
+            BlokConvertRectFromVector2s(pState->obstructs.arr[obstructIdx].data, scaling);
+        (void)FillRect(hOffSurface, &obstructiveRc,
+                       pGraphics->renderTools.brushes.hBaseBackgroundMedium);
+    }
+
     (void)SelectObject(hOffSurface, pGraphics->renderTools.pens.hBaseForeground);
 
     RECT box = BlokConvertRectFromVector2s(pState->box.position, pState->box.size);
@@ -67,14 +75,6 @@ void BlokProcessEventOnPaint(HWND hWindow)
     (void)FillRect(hOffSurface, &box, pGraphics->renderTools.brushes.hPrimaryBackground);
     (void)FillRect(hOffSurface, &innerBox,
                    pGraphics->renderTools.brushes.hBaseBackground);
-
-    for (long obstructIdx = 0; obstructIdx < pState->obstructs.size; obstructIdx++)
-    {
-        RECT obstructiveRc =
-            BlokConvertRectFromVector2s(pState->obstructs.arr[obstructIdx].data, scaling);
-        (void)FillRect(hOffSurface, &obstructiveRc,
-                       pGraphics->renderTools.brushes.hBaseBackgroundMedium);
-    }
 
     if (pViewport->isInterfaceVisible)
     {

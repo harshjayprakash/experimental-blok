@@ -42,6 +42,7 @@ set(SOURCES
 
     # INFO MODULE
     "src/blok/info/version.h"
+	"src/blok/info/resource.rc"
 
     # MAIN ENTRYPOINT
     "src/main.c"

@@ -37,12 +37,12 @@ set(SOURCES
 
     # MAIN MODULE
     "src/blok/core/context.c" "src/blok/core/context.h"
-    "src/blok/core/lifecycle.h" "src/blok/core/lifecycle.c"
     "src/blok/core/args.c" "src/blok/core/args.h"
 
     # INFO MODULE
     "src/blok/info/version.h"
 	"src/blok/info/resource.rc"
+	"src/blok/gh.h"
 
     # MAIN ENTRYPOINT
     "src/main.c"

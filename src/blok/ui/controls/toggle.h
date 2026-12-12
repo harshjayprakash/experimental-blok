@@ -15,10 +15,8 @@ typedef struct _Toggle
 } TToggle;
 
 int BlokToggleUpdateEx(TToggle *pToggle, const POINT *pPosition, const SIZE *pSize,
-                     const SIZE *pMargin, const SIZE *pSelectMargin);
-
+                       const SIZE *pMargin, const SIZE *pSelectMargin);
 int BlokToggleUpdate(TToggle *pToggle, const POINT *pPosition);
-
 int BlokToggleUpdateSelected(TToggle *pToggle, const BOOL selected);
 
 #endif /* BLOK_TOGGLE_H */

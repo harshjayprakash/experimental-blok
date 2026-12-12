@@ -33,9 +33,7 @@ typedef struct _Viewport
 } TViewport;
 
 int BlokViewportInit(TViewport *pViewport, HINSTANCE hInstance);
-
 int BlokViewportShow(TViewport *pViewport, DWORD showFlag);
-
 int BlokViewportFree(TViewport *pViewport, HINSTANCE hInstance);
 
 #endif /* BLOK_VIEWPORT_H */

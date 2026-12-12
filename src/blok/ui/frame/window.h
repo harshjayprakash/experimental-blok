@@ -13,9 +13,7 @@ typedef struct _Window
 } TWindow;
 
 int BlokWindowInit(TWindow *pWindow, HINSTANCE hInstance);
-
 int BlokWindowShow(TWindow *pWindow, DWORD showFlag);
-
 int BlokWindowFree(TWindow *pWindow, HINSTANCE hInstance);
 
 #endif /* BLOK_WINDOW_H */

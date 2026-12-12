@@ -25,7 +25,6 @@ typedef struct _RenderTools
 } TRenderTools;
 
 int BlokRenderToolsInit(TRenderTools *pTools, const TThemePalette *pColours);
-
 int BlokRenderToolsFree(TRenderTools *pTools);
 
 #endif /* BLOK_RENDERTOOLS_H */

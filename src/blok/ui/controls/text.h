@@ -15,8 +15,7 @@ typedef struct _Text
 } TText;
 
 int BlokTextUpdateEx(TText *pText, const POINT *pPoint, const SIZE *pSize,
-                   const SIZE *pMargin);
-
+                     const SIZE *pMargin);
 int BlokTextUpdate(TText *pText, const POINT *pPosition);
 
 #endif /* BLOK_TEXT_H */

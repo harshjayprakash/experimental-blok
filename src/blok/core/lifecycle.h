@@ -18,7 +18,6 @@ typedef enum _ExitStatus
 } TExitStatus;
 
 int BlokSetup(HINSTANCE hInstance, LPWSTR pCommandLine, int showFlag);
-
 int BlokEntry(TContext *pContext, TParsedArgs *pArgs);
 
 #endif /* BLOK_LIFECYCLE_H */

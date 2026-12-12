@@ -12,17 +12,11 @@ typedef struct _State
 } TObjectState;
 
 int BlokStateInit(TObjectState *pState, const TVector2 scale);
-
 int BlokStateFree(TObjectState *pState);
-
 int BlokStateMoveBox(TObjectState *pState, TDirection direction);
-
 int BlokStateIsBoxMovable(TObjectState *pState, TDirection direction);
-
 int BlokStateAddObstruct(TObjectState *pState, const TVector2 point);
-
 int BlokStateRemoveObstruct(TObjectState *pState, const TVector2 point);
-
 int BlokStateClearObstructs(TObjectState *pState);
 
 #endif /* BLOK_STATE_H */

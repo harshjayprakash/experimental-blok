@@ -16,22 +16,14 @@ typedef struct _DynArr
     TNode *arr;
 } TDynArr;
 
-int BlokDynArrInit(TDynArr *da, const long size);
-
-int BlokDynArrIsFull(const TDynArr *da);
-
-int BlokDynArrIsEmpty(const TDynArr *da);
-
+int  BlokDynArrInit(TDynArr *da, const long size);
+int  BlokDynArrIsFull(const TDynArr *da);
+int  BlokDynArrIsEmpty(const TDynArr *da);
 long BlokDynArrAdd(TDynArr *da, const TNode *node);
-
-int BlokDynArrClear(TDynArr *da);
-
+int  BlokDynArrClear(TDynArr *da);
 long BlokDynArrGetIndex(const TDynArr *da, const TNode *node);
-
-int BlokDynArrExists(const TDynArr *da, const TNode *node);
-
+int  BlokDynArrExists(const TDynArr *da, const TNode *node);
 long BlokDynArrRemove(TDynArr *da, const TNode node);
-
-int BlokDynArrFree(TDynArr *da);
+int  BlokDynArrFree(TDynArr *da);
 
 #endif /* BLOK_DYNLIST_H */

@@ -15,12 +15,9 @@ typedef struct _Context
     TObjectState state;
 } TContext;
 
-TContext *BlokContextGet(void);
-
-TGraphics *BlokContextGetGraphics(void);
-
-TViewport *BlokContextGetViewport(void);
-
+TContext     *BlokContextGet(void);
+TGraphics    *BlokContextGetGraphics(void);
+TViewport    *BlokContextGetViewport(void);
 TObjectState *BlokContextGetObjectState(void);
 
 #endif /* BLOK_CONTEXT_H */

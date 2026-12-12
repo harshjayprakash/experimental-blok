@@ -20,16 +20,12 @@ typedef struct _ProgressBar
 } TProgressBar;
 
 int BlokProgressBarUpdateEx(TProgressBar *pPbar, const POINT *pPosition, const SIZE *pSize,
-                          const SIZE *pMargin, const SIZE *pBarMargin);
-
+                            const SIZE *pMargin, const SIZE *pBarMargin);
 int BlokProgressBarUpdate(TProgressBar *pPbar, const POINT *pPosition);
-
 int BlokProgressBarUpdateValueEx(TProgressBar *pPbar, const int minValue,
-                               const int maxValue, const int value);
-
+                                 const int maxValue, const int value);
 int BlokProgressBarUpdateMinMax(TProgressBar *pPbar, const int minValue,
-                              const int maxValue);
-
+                                const int maxValue);
 int BlokProgressBarUpdateValue(TProgressBar *pPbar, const int value);
 
 #endif /* BLOK_PROGRESSBAR_H */

@@ -12,9 +12,7 @@ typedef struct _Graphics
 } TGraphics;
 
 int BlokGraphicsInit(TGraphics *pGraphics, const TTheme theme);
-
 int BlokGraphicsFree(TGraphics *pGraphics);
-
 int BlokGraphicsSwitchTheme(TGraphics *pGraphics);
 
 #endif /* BLOK_GRAPHICS_H */

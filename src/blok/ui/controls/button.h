@@ -15,8 +15,7 @@ typedef struct _Button
 } TButton;
 
 int BlokButtonUpdateEx(TButton *pButton, const POINT *pPos, const SIZE *pSize,
-                     const SIZE *pMargin);
-
+                       const SIZE *pMargin);
 int BlokButtonUpdate(TButton *pButton, const POINT *pPos);
 
 #endif /* ST_BUTTON_H */

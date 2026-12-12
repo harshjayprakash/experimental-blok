@@ -12,8 +12,7 @@ typedef struct _Panel
 } TPanel;
 
 int BlokPanelUpdateEx(TPanel *pPanel, const RECT *pWindowRgn, const SIZE *pSize,
-                    const SIZE *pMargin);
-
+                      const SIZE *pMargin);
 int BlokPanelUpdate(TPanel *pPanel, const RECT *pWindowRgn);
 
 #endif /* BLOK_PANEL_H */

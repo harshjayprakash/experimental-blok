@@ -9,7 +9,7 @@
 #define BLOK_NAMEA "Blok"
 #define BLOK_NAMEW TEXT(BLOK_NAMEA)
 
-#if (defined(UNICODE) || !defined(_UNICODE))
+#if (defined(UNICODE) || defined(_UNICODE))
 #define BLOK_NAME BLOK_NAMEW
 #else
 #define BLOK_NAME BLOK_NAMEA

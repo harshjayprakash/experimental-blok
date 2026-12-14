@@ -123,7 +123,7 @@ int BlokActionAddObstruct(TViewport *pViewport, TObjectState *pState, HWND hWind
 
     int ok = (newIdx > -1) && textUpdated && pbarUpdated;
 
-    RECT updateRegion = BlokConvertRectFromVector2s(newNode, scale);
+    RECT updateRegion = BlokVector2ToW32Rect(newNode, scale);
     (void)InvalidateRect(hWindow, &updateRegion, FALSE);
     (void)InvalidateRect(hWindow, &pViewport->obstructCountText.region, FALSE);
     (void)InvalidateRect(hWindow, &pViewport->obstructMemoryBar.region, FALSE);
@@ -189,7 +189,7 @@ int BlokActionGenerateRandomObstructs(TViewport *pViewport, TObjectState *pState
 
     int ok = BlokActionClearObstructs(pViewport, pState, hWindow);
     TVector2 scale = pState->box.size;
-    TVector2 bounds = BlokConvertSizeVector2FromRect(pViewport->canvas.region);
+    TVector2 bounds = BlokW32RectToSizeVector2(pViewport->canvas.region);
 
     for (long yIdx = 0; yIdx < bounds.y; yIdx += scale.y)
     {

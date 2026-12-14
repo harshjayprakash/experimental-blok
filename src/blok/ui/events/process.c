@@ -60,14 +60,14 @@ void BlokProcessEventOnPaint(HWND hWindow)
     for (long obstructIdx = 0; obstructIdx < pState->obstructs.size; obstructIdx++)
     {
         RECT obstructiveRc =
-            BlokConvertRectFromVector2s(pState->obstructs.arr[obstructIdx].data, scaling);
+            BlokVector2ToW32Rect(pState->obstructs.arr[obstructIdx].data, scaling);
         (void)FillRect(hOffSurface, &obstructiveRc,
                        pGraphics->renderTools.brushes.hBaseBackgroundMedium);
     }
 
     (void)SelectObject(hOffSurface, pGraphics->renderTools.pens.hBaseForeground);
 
-    RECT box = BlokConvertRectFromVector2s(pState->box.position, pState->box.size);
+    RECT box = BlokVector2ToW32Rect(pState->box.position, pState->box.size);
     INT innerBoxSF = 3;
     RECT innerBox = {
         box.left + (scaling.x / innerBoxSF), box.top + (scaling.y / innerBoxSF),

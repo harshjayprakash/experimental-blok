@@ -1,31 +1,31 @@
 #include "convert.h"
 
-TVector2 BlokConvertVector2FromPoint(const POINT pt)
+TVector2 BlokW32PointToVector2(_In_ POINT point)
 {
-    return (TVector2){pt.x, pt.y};
+    return (TVector2){point.x, point.y};
 }
 
-POINT BlokConvertPointFromVector2(const TVector2 vec)
+POINT BlokVector2ToW32Point(_In_ TVector2 v)
 {
-    return (POINT){vec.x, vec.y};
+    return (POINT){v.x, v.y};
 }
 
-SIZE BlokConvertSizeFromVector2(const TVector2 vec)
+SIZE BlokVector2ToW32Size(_In_ TVector2 v)
 {
-    return (SIZE){vec.x, vec.y};
+    return (SIZE){v.x, v.y};
 }
 
-RECT BlokConvertRectFromVector2s(const TVector2 pos, const TVector2 size)
+RECT BlokVector2ToW32Rect(_In_ TVector2 vPosition, _In_ TVector2 vSize)
 {
-    return (RECT){pos.x, pos.y, pos.x + size.x, pos.y + size.y};
+    return (RECT){vPosition.x, vPosition.y, vPosition.x + vSize.x, vPosition.y + vSize.y};
 }
 
-TVector2 BlokConvertVector2PositionFromRect(const RECT rect)
+TVector2 BlokW32RectToPositionVector2(_In_ RECT rect)
 {
     return (TVector2){rect.top, rect.left};
 }
 
-TVector2 BlokConvertSizeVector2FromRect(const RECT rect)
+TVector2 BlokW32RectToSizeVector2(_In_ RECT rect)
 {
     return (TVector2){rect.right - rect.left, rect.bottom - rect.top};
 }

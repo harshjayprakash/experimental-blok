@@ -1,14 +1,14 @@
 #ifndef BLOK_CONVERT_H
 #define BLOK_CONVERT_H
 
+#include "../gh.h"
 #include "../model/vector.h"
-#include <windows.h>
 
-TVector2 BlokConvertVector2FromPoint(const POINT pt);
-POINT    BlokConvertPointFromVector2(const TVector2 vec);
-SIZE     BlokConvertSizeFromVector2(const TVector2 vec);
-RECT     BlokConvertRectFromVector2s(const TVector2 pos, const TVector2 size);
-TVector2 BlokConvertVector2PositionFromRect(const RECT rect);
-TVector2 BlokConvertSizeVector2FromRect(const RECT rect);
+TVector2 BlokW32PointToVector2(_In_ POINT point);
+POINT    BlokVector2ToW32Point(_In_ TVector2 v);
+SIZE     BlokVector2ToW32Size(_In_ TVector2 v);
+RECT     BlokVector2ToW32Rect(_In_ TVector2 vPosition, _In_ TVector2 vSize);
+TVector2 BlokW32RectToPositionVector2(_In_ RECT rect);
+TVector2 BlokW32RectToSizeVector2(_In_ RECT rect);
 
 #endif /* BLOK_CONVERT_H */

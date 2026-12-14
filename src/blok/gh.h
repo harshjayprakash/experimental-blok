@@ -2,6 +2,7 @@
 #define GH_H_
 
 #include <Windows.h>
+#include <windowsx.h>
 #include <strsafe.h>
 #include <sal.h>
 

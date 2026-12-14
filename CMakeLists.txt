@@ -6,8 +6,8 @@ set(CMAKE_C_STANDARD 11)
 set(CMAKE_C_STANDARD_REQUIRED True)
 
 set(SOURCES
-    # FORMAT MODULE
-    "src/blok/fmt/convert.c" "src/blok/fmt/convert.h"
+    # UTIL MODULE
+    "src/blok/util/convert.c" "src/blok/util/convert.h"
 
     # GDI MODULE
     "src/blok/gdi/graphics.c" "src/blok/gdi/graphics.h"

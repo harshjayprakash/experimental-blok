@@ -1,76 +1,95 @@
 #include "args.h"
 
-#define _BLOK_VALIDATE_SCALING(assignTo, value)                                          \
-    int scale = abs(_wtoi(value));                                                       \
-    assignTo = (scale != 0) ? scale : BLOK_ARGS_SCALE_DEFAULT
+#define BLOK_ARGUMENT_MAXLEN 260
+#define BLOK_MATCH_ARGUMENTW(lpszArg, lpszTarget) \
+    _wcsnicmp(lpszArg, lpszTarget, wcsnlen(lpszArg, BLOK_ARGUMENT_MAXLEN)) == 0
 
-typedef enum _ArgMode
+int BlokProcessArguments(_Out_ TProcessedArgs *pArgs, _In_opt_ LPCWSTR lpCommandLine)
 {
-    BLOK_ARGM_UNSET = 0,
-    BLOK_ARGM_SCALE_X = 10,
-    BLOK_ARGM_SCALE_Y = 20,
-    BLOK_ARGM_SCALE_A = 30,
-} TArgMode;
-
-int BlokArgsParse(TParsedArgs *pParsedArgs, LPCWSTR pCommandLine)
-{
-    if (pParsedArgs == NULL || pCommandLine == NULL)
-    {
-        return 0;
-    }
-
-    BLOK_ARGS_SET_DEFAULT(*pParsedArgs);
-
+    int mode = 0;
     int argc = 0;
-    TArgMode argm = BLOK_ARGM_UNSET;
-    LPWSTR *ppArgv = CommandLineToArgvW(pCommandLine, &argc);
+    LPWSTR *ppArgv = NULL;
 
-    if (ppArgv == NULL)
+    if (!pArgs)
+        return BLOK_EARG;
+
+noCommandLine:
+    /*
+     * If the command line is not provided, the function will decide to
+     * return the default set of arguments via the outptr.
+     */
+    if (!lpCommandLine)
     {
-        return 0;
+        pArgs->startModeFlag = BLOK_ARGS_STARTMODE_DEFAULT;
+        pArgs->showVersionInfo = FALSE;
+        pArgs->makeConfig = FALSE;
+        pArgs->startTheme = 0;
+        pArgs->objectScale = BLOK_ARGS_SCALE_DEFAULT;
+        return BLOK_SOK;
     }
 
-    for (int idx = 0; idx < argc; ++idx)
+    ppArgv = CommandLineToArgvW(lpCommandLine, &argc);
+    if (!ppArgv)
     {
-        if (_wcsnicmp(ppArgv[idx], L"--dark-theme", 13 * sizeof(unsigned short)) == 0)
-        {
-            pParsedArgs->theme = 1;
-        }
+        OutputDebugStringA("Warning: could not get argument vector. ");
+        OutputDebugStringA("Using default arguments instead.\n");
+        goto noCommandLine;
+    }
 
-        if (_wcsnicmp(ppArgv[idx], L"--light-theme", 14 * sizeof(unsigned short)) == 0)
-        {
-            pParsedArgs->theme = 2;
-        }
+    for (int index = 0; index < argc; ++index)
+    {
+        /*
+         * I'm just going to ignore any uncalled for arguments. No
+         * point erroring out or providing a warning.
+         * 
+         * Though if I decide to do this, should I check for duplicate
+         * arguments called?
+         */
+        if (BLOK_MATCH_ARGUMENTW(ppArgv[index], L"-v") ||
+            BLOK_MATCH_ARGUMENTW(ppArgv[index], L"--version"))
+            pArgs->showVersionInfo = TRUE;
+        
+        if (BLOK_MATCH_ARGUMENTW(ppArgv[index], L"-mc") ||
+            BLOK_MATCH_ARGUMENTW(ppArgv[index], L"--make-config"))
+            pArgs->makeConfig = TRUE;
 
-        if (argm == BLOK_ARGM_SCALE_A || argm == BLOK_ARGM_SCALE_X)
-        {
-            _BLOK_VALIDATE_SCALING(pParsedArgs->scaleX, ppArgv[idx]);
-        }
-        if (argm == BLOK_ARGM_SCALE_A || argm == BLOK_ARGM_SCALE_Y)
-        {
-            _BLOK_VALIDATE_SCALING(pParsedArgs->scaleY, ppArgv[idx]);
-        }
+        if (BLOK_MATCH_ARGUMENTW(ppArgv[index], L"-cli") ||
+            BLOK_MATCH_ARGUMENTW(ppArgv[index], L"--conhost-mode"))
+            pArgs->startModeFlag = BLOK_ARGS_STARTMODE_CONHOST;
 
-        argm = BLOK_ARGM_UNSET;
+        if (BLOK_MATCH_ARGUMENTW(ppArgv[index], L"-gui") ||
+            BLOK_MATCH_ARGUMENTW(ppArgv[index], L"--hwnd-mode"))
+            pArgs->startModeFlag = BLOK_ARGS_STARTMODE_HWND;
 
-        if (_wcsnicmp(ppArgv[idx], L"--scale-x", 10 * sizeof(unsigned short)) == 0)
-        {
-            argm = BLOK_ARGM_SCALE_X;
-        }
+        /*
+         * TODO: Move the arguments below to a configuration file,
+         * since a user can customise more features instead of entering
+         * about ten arguments.
+         */
+        if (BLOK_MATCH_ARGUMENTW(ppArgv[index], L"-t=dark") ||
+            BLOK_MATCH_ARGUMENTW(ppArgv[index], L"--dark-theme"))
+            pArgs->startTheme = 1;
 
-        if (_wcsnicmp(ppArgv[idx], L"--scale-y", 10 * sizeof(unsigned short)) == 0)
-        {
-            argm = BLOK_ARGM_SCALE_Y;
-        }
+        if (BLOK_MATCH_ARGUMENTW(ppArgv[index], L"-t=light") ||
+            BLOK_MATCH_ARGUMENTW(ppArgv[index], L"--light-theme"))
+            pArgs->startTheme = 2;
 
-        if (_wcsnicmp(ppArgv[idx], L"--scale", 8 * sizeof(unsigned short)) == 0)
+        if (BLOK_MATCH_ARGUMENTW(ppArgv[index], L"-s") ||
+            BLOK_MATCH_ARGUMENTW(ppArgv[index], L"--scale"))
         {
-            argm = BLOK_ARGM_SCALE_A;
+            if (index + 1 < argc) index++;
+            else break;
+
+            int scale = abs(_wtoi(ppArgv[index]));
+            pArgs->objectScale = scale != 0 ? scale : 15;
         }
     }
 
-    (void)LocalFree((HLOCAL)ppArgv);
-    ppArgv = NULL;
+    if (ppArgv)
+    {
+        LocalFree(ppArgv);
+        ppArgv = NULL;
+    }
 
-    return 1;
+    return BLOK_SOK;
 }

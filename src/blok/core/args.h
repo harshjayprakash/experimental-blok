@@ -1,22 +1,22 @@
 #ifndef BLOK_ARGS_H
 #define BLOK_ARGS_H
 
-#include <windows.h>
+#include "../gh.h"
 
-typedef struct _ParsedArgs
+#define BLOK_ARGS_SCALE_DEFAULT         15
+#define BLOK_ARGS_STARTMODE_HWND        (0x1)
+#define BLOK_ARGS_STARTMODE_CONHOST     (0x2)
+#define BLOK_ARGS_STARTMODE_DEFAULT     BLOK_ARGS_STARTMODE_HWND
+
+typedef struct _ProcessedArgs
 {
-    unsigned int theme;
-    unsigned int scaleX;
-    unsigned int scaleY;
-} TParsedArgs;
+    unsigned int startTheme;
+    unsigned int objectScale;
+    unsigned int makeConfig;
+    unsigned int startModeFlag;
+    unsigned int showVersionInfo;
+} TProcessedArgs;
 
-#define BLOK_ARGS_SCALE_DEFAULT 15
-
-#define BLOK_ARGS_SET_DEFAULT(tParsedArgs)                                               \
-    (tParsedArgs).theme = 0;                                                             \
-    (tParsedArgs).scaleX = BLOK_ARGS_SCALE_DEFAULT;                                      \
-    (tParsedArgs).scaleY = BLOK_ARGS_SCALE_DEFAULT
-
-int BlokArgsParse(TParsedArgs *pParsedArgs, LPCWSTR pCommandLine);
+int BlokProcessArguments(_Out_ TProcessedArgs *pArgs, _In_opt_ LPCWSTR pCommandLine);
 
 #endif /* BLOK_ARGS_H */

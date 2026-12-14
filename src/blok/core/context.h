@@ -1,10 +1,10 @@
 #ifndef BLOK_CONTEXT_H
 #define BLOK_CONTEXT_H
 
+#include "../gh.h"
 #include "../gdi/graphics.h"
 #include "../state/state.h"
 #include "../ui/viewport.h"
-#include <windows.h>
 
 typedef struct _Context
 {
@@ -15,9 +15,9 @@ typedef struct _Context
     TObjectState state;
 } TContext;
 
-TContext     *BlokContextGet(void);
-TGraphics    *BlokContextGetGraphics(void);
-TViewport    *BlokContextGetViewport(void);
-TObjectState *BlokContextGetObjectState(void);
+TContext     *BlokGetContext(void);
+TGraphics    *BlokGetGraphicsResources(void);
+TViewport    *BlokGetUserInterface(void);
+TObjectState *BlokGetObjectState(void);
 
 #endif /* BLOK_CONTEXT_H */

@@ -10,9 +10,9 @@
 
 void BlokProcessEventOnPaint(HWND hWindow)
 {
-    TGraphics *pGraphics = BlokContextGetGraphics();
-    TViewport *pViewport = BlokContextGetViewport();
-    TObjectState *pState = BlokContextGetObjectState();
+    TGraphics *pGraphics = BlokGetGraphicsResources();
+    TViewport *pViewport = BlokGetUserInterface();
+    TObjectState *pState = BlokGetObjectState();
     TVector2 scaling = pState->box.size;
 
     PAINTSTRUCT paintstruct;
@@ -185,9 +185,9 @@ void BlokProcessEventOnPaint(HWND hWindow)
 
 void BlokProcessEventOnKeyDown(HWND hWindow, WPARAM virtualKey)
 {
-    TObjectState *pState = BlokContextGetObjectState();
-    TViewport *pViewport = BlokContextGetViewport();
-    TGraphics *pGraphics = BlokContextGetGraphics();
+    TObjectState *pState = BlokGetObjectState();
+    TViewport *pViewport = BlokGetUserInterface();
+    TGraphics *pGraphics = BlokGetGraphicsResources();
 
     switch (virtualKey)
     {
@@ -243,8 +243,8 @@ void BlokProcessEventOnKeyDown(HWND hWindow, WPARAM virtualKey)
 
 void BlokProcessEventOnLeftMouseDown(HWND hWindow, LPARAM mousepos)
 {
-    TObjectState *pState = BlokContextGetObjectState();
-    TViewport *pViewport = BlokContextGetViewport();
+    TObjectState *pState = BlokGetObjectState();
+    TViewport *pViewport = BlokGetUserInterface();
     TVector2 span = pState->box.size;
     POINT mpos = {(GET_X_LPARAM(mousepos) / span.x) * span.x,
                   (GET_Y_LPARAM(mousepos) / span.y) * span.y};
@@ -282,16 +282,16 @@ void BlokProcessEventOnLeftMouseDown(HWND hWindow, LPARAM mousepos)
 
 void BlokProcessEventOnLeftMouseUp(HWND hWindow, LPARAM mousepos)
 {
-    TObjectState *pState = BlokContextGetObjectState();
-    TViewport *pViewport = BlokContextGetViewport();
+    TObjectState *pState = BlokGetObjectState();
+    TViewport *pViewport = BlokGetUserInterface();
 
     pViewport->isLeftMouseDown = FALSE;
 }
 
 void BlokProcessEventOnResize(HWND hWindow)
 {
-    TViewport *pViewport = BlokContextGetViewport();
-    TObjectState *pState = BlokContextGetObjectState();
+    TViewport *pViewport = BlokGetUserInterface();
+    TObjectState *pState = BlokGetObjectState();
 
     (void)GetClientRect(hWindow, &pViewport->region);
     (void)BlokPanelUpdate(&pViewport->panel, &pViewport->region);
@@ -324,8 +324,8 @@ void BlokProcessEventOnResize(HWND hWindow)
 
 void BlokProcessEventOnMouseHover(HWND hWindow, LPARAM mousepos)
 {
-    TViewport *pViewport = BlokContextGetViewport();
-    TObjectState *pState = BlokContextGetObjectState();
+    TViewport *pViewport = BlokGetUserInterface();
+    TObjectState *pState = BlokGetObjectState();
 
     pViewport->mousePos.x = GET_X_LPARAM(mousepos);
     pViewport->mousePos.y = GET_Y_LPARAM(mousepos);
@@ -358,8 +358,8 @@ void BlokProcessEventOnMouseHover(HWND hWindow, LPARAM mousepos)
 
 void BlokProcessEventOnRightMouseDown(HWND hWindow, LPARAM mousepos)
 {
-    TObjectState *pState = BlokContextGetObjectState();
-    TViewport *pViewport = BlokContextGetViewport();
+    TObjectState *pState = BlokGetObjectState();
+    TViewport *pViewport = BlokGetUserInterface();
 
     pViewport->isRightMouseDown = TRUE;
 
@@ -373,7 +373,7 @@ void BlokProcessEventOnRightMouseDown(HWND hWindow, LPARAM mousepos)
 
 void BlokProcessEventOnRightMouseUp(HWND hWindow, LPARAM mousepos)
 {
-    TViewport *pViewport = BlokContextGetViewport();
+    TViewport *pViewport = BlokGetUserInterface();
 
     pViewport->isRightMouseDown = FALSE;
 }

@@ -1,22 +1,22 @@
 #include "context.h"
 
-TContext *BlokContextGet(void)
+TContext *BlokGetContext(void)
 {
-    static TContext context;
-    return &context;
+    static TContext ctx;
+    return &ctx;
 }
 
-TGraphics *BlokContextGetGraphics(void)
+TGraphics *BlokGetGraphicsResources(void)
 {
-    return &BlokContextGet()->graphics;
+    return &BlokGetContext()->graphics;
 }
 
-TViewport *BlokContextGetViewport(void)
+TViewport *BlokGetUserInterface()
 {
-    return &BlokContextGet()->viewport;
+    return &BlokGetContext()->viewport;
 }
 
-TObjectState *BlokContextGetObjectState(void)
+TObjectState *BlokGetObjectState()
 {
-    return &BlokContextGet()->state;
+    return &BlokGetContext()->state;
 }
